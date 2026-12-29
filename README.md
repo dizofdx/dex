@@ -1,85 +1,80 @@
-# 🚀 Samsung DeX Pro — Galaxy A55 (One UI 8.5 / Android 16)
+<p align="center">
+  <strong>English</strong> · <a href="README.ru.md">Русский</a>
+</p>
 
-[![Device](https://img.shields.io/badge/Device-Samsung%20Galaxy%20A55%205G-blue.svg)](https://www.samsung.com)
-[![SoC](https://img.shields.io/badge/SoC-Exynos%201480%20(Xclipse%20530)-green.svg)](https://semiconductor.samsung.com)
-[![Engine](https://img.shields.io/badge/Engine-Scrcpy%20v3.3%2B-orange.svg)](https://github.com/Genymobile/scrcpy)
-[![License](https://img.shields.io/badge/License-MIT-purple.svg)](LICENSE)
+# Samsung DeX Pro — Galaxy A55 (One UI 8.5 / Android 16)
 
-Продвинутое окружение рабочего стола для **Samsung Galaxy A55** на базе виртуального второго дисплея `scrcpy`, нативного многооконного режима Android Freeform и аппаратного ускорения **HEVC (H.265)**.
+Desktop environment workaround for **Samsung Galaxy A55 5G** built on a `scrcpy` virtual secondary display, native Android Freeform windows, and **HEVC (H.265)** hardware encoding.
 
----
+[![Device](https://img.shields.io/badge/Device-Galaxy%20A55%205G-1428A0?style=flat-square)](https://www.samsung.com)
+[![SoC](https://img.shields.io/badge/SoC-Exynos%201480%20(Xclipse%20530)-2ea44f?style=flat-square)](https://semiconductor.samsung.com)
+[![Engine](https://img.shields.io/badge/Engine-scrcpy%20v3.3%2B-e67e22?style=flat-square)](https://github.com/Genymobile/scrcpy)
+[![License](https://img.shields.io/github/license/dizofdx/dex?style=flat-square)](LICENSE)
 
-## 📖 Предыстория и аппаратные особенности
+<!-- Screenshots: add a clean desktop session capture showing multi-window Freeform mode -->
 
-В смартфонах серии Galaxy A (включая флагман линейки A55 5G) компания Samsung программно вырезала флагманский лончер Samsung DeX (`com.sec.android.app.desktoplauncher`), а порт Type-C аппаратно работает по стандарту USB 2.0 без поддержки **DisplayPort Alternate Mode**.
+## Background & Hardware Limits
 
-### Как решена задача в DeX Pro:
-1. **Проводной режим (USB)**: Видеопоток 1080p 60fps транслируется с минимальной задержкой (**~15 мс**) через ADB-туннель.
-2. **Беспроводной режим (Wi-Fi TCP/IP)**: Видео передается по локальной сети через порт 5555. Скрипт сам определяет IP-адрес смартфона.
-3. **Роль Bluetooth**: Передача видео по Bluetooth невозможна из-за физического лимита пропускной способности (1.5–2 Мбит/с), однако Bluetooth используется для:
-   - Подключения мыши и клавиатуры напрямую к смартфону;
-   - Подключения беспроводных наушников (Galaxy Buds) без задержки звука (`--no-audio`).
+On Galaxy A-series phones (including the A55 5G), Samsung omits the flagship DeX desktop launcher (`com.sec.android.app.desktoplauncher`), and the USB-C port is wired for USB 2.0 without **DisplayPort Alternate Mode**.
 
----
+### How DeX Pro solves it
+1. **Wired mode (USB):** streams 1080p 60 FPS video over ADB tunnel with low latency (**~15 ms**).
+2. **Wireless mode (Wi-Fi TCP/IP):** streams over your LAN on port `5555`; the script detects the phone IP automatically.
+3. **Role of Bluetooth:** Bluetooth lacks bandwidth for video (~1.5–2 Mbps), so it is used for peripherals:
+   - mouse and keyboard paired directly to the phone;
+   - wireless earbuds (e.g., Galaxy Buds) with low-latency audio (`--no-audio` in `scrcpy`).
 
-## ✨ Ключевые возможности
+## Key Features
 
-| Функция | Преимущество |
+| Feature | Benefit |
 | :--- | :--- |
-| **Аппаратный энкодер Exynos 1480** | Используется `c2.exynos.hevc.encoder` (H.265) на битрейте 16 Mbps 60 FPS — кристально четкий текст. |
-| **Автозапуск Smart Launcher** | Автоматически стартует полноэкранный рабочий стол Smart Launcher (`ginlemon.flowerfree`) на виртуальном мониторе. |
-| **Плотность 160 DPI (MDPI)** | Идеальное масштабирование 1:1 (`1920x1080/160`) без замыливания интерфейса. |
-| **Защита батареи и экрана** | Экран смартфона автоматически выключается (`--turn-screen-off`), снижая нагрев и энергопотребление. |
-| **Защита от засыпания** | Телефон не уходит в спящий режим во время работы (`--stay-awake`). |
-| **Быстрый запуск с ярлыка** | Ярлык `Samsung DeX (USB Fast)` на Рабочем столе запускает сессию в 1 клик. |
+| **Exynos 1480 hardware encoder** | Uses `c2.exynos.hevc.encoder` (H.265) at 16 Mbps / 60 FPS for crisp text |
+| **Auto-launch Smart Launcher** | Automatically opens Smart Launcher (`ginlemon.flowerfree`) on the virtual display |
+| **160 DPI (MDPI) scaling** | Clean 1:1 desktop layout (`1920x1080/160`) with no blurry UI |
+| **Battery & OLED protection** | Turns off the phone screen (`--turn-screen-off`) to reduce heat and power draw |
+| **Keep-awake session** | Prevents the phone from sleeping while docked (`--stay-awake`) |
+| **One-click desktop shortcut** | `Samsung DeX (USB Fast)` starts a session immediately |
 
----
+## Requirements
 
-## 🛠 Требования
+1. **Samsung Galaxy A55 5G** (or similar Galaxy A / M / S phone).
+2. **USB Debugging** enabled in Developer Options.
+3. [scrcpy v3.3+](https://github.com/Genymobile/scrcpy) installed on Windows.
+4. A desktop-friendly launcher on Android: **Smart Launcher 6** or **Taskbar** (Farmerbb).
 
-1. Смартфон **Samsung Galaxy A55 5G** (или любой Galaxy серии A / M / S).
-2. Включенная **Отладка по USB** (USB Debugging) в меню разработчика.
-3. Установленный [scrcpy v3.3+](https://github.com/Genymobile/scrcpy) для Windows.
-4. Установленный рабочий стол на смартфоне: **Smart Launcher 6** или **Taskbar** (Farmerbb).
+## Quick Start
 
----
+### USB Mode
+1. Connect the phone via USB cable.
+2. Launch the **`Samsung DeX (USB Fast)`** shortcut (or pick option `1` in `Samsung DeX Pro.bat`).
+3. The phone display turns off and the desktop window opens on Windows.
 
-## 🚀 Быстрый старт
+### Wi-Fi Mode
+1. Connect both phone and PC to the same Wi-Fi network.
+2. Run **`Samsung DeX`** and choose option `4` once (enables TCP/IP port `5555` over USB).
+3. Unplug USB and choose option `2` (Launch over Wi-Fi).
 
-### Вариант 1: Запуск по кабелю (USB)
-1. Подключите телефон кабелем USB к компьютеру.
-2. Запустите ярлык **`Samsung DeX (USB Fast)`** на Рабочем столе (или выберите пункт `1` в `Samsung DeX Pro.bat`).
-3. Экран телефона погаснет, а на компьютере откроется рабочий стол DeX.
+## Hotkeys
 
-### Вариант 2: Беспроводной режим (Wi-Fi)
-1. Убедитесь, что телефон и ПК подключены к одной сети Wi-Fi.
-2. Запустите ярлык **`Samsung DeX`** и выберите пункт `4` (первичная активация порта 5555 через USB).
-3. Отключите USB-кабель и выберите пункт `2` (Запуск по Wi-Fi).
+- `Alt + F` — toggle fullscreen / windowed mode
+- `Alt + H` — Home
+- `Alt + B` — Back
+- `Alt + S` — Recents / multitasking
+- `Ctrl + Space` or `Shift + Space` — switch physical keyboard layout
 
----
-
-## ⌨️ Горячие клавиши управления
-
-- `Alt + F` — полноэкранный режим / оконный режим.
-- `Alt + H` — кнопка **Домой** (Home).
-- `Alt + B` — кнопка **Назад** (Back).
-- `Alt + S` — список недавних приложений (многозадачность).
-- `Ctrl + Пробел` или `Shift + Пробел` — переключение языка физической клавиатуры (RU / EN).
-
----
-
-## 📁 Структура проекта
+## Repository Structure
 
 ```text
 dex/
-├── Samsung DeX Pro.bat   # Главный скрипт запуска и управления
-├── create_shortcuts.ps1  # Скрипт генерации ярлыков Windows
-├── samsungdex.ico        # Фирменная иконка для ярлыков
+├── Samsung DeX Pro.bat   # Main launcher & menu script
+├── create_shortcuts.ps1  # Windows shortcut generator
+├── samsungdex.ico        # Custom shortcut icon
 ├── .gitignore
-└── README.md
+├── LICENSE
+├── README.md
+└── README.ru.md
 ```
 
----
+## License
 
-## 📜 Лицензия
-Проект распространяется под лицензией MIT. Исходный движок трансляции разработан командой [Genymobile/scrcpy](https://github.com/Genymobile/scrcpy).
+MIT — see [LICENSE](LICENSE). Streaming is powered by [Genymobile/scrcpy](https://github.com/Genymobile/scrcpy).
